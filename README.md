@@ -1,17 +1,24 @@
 # Salem Alsultan · Engineering portfolio
 
-[**Open the live portfolio**](https://salem-alsultan.vercel.app/) · [Try both demos](https://salem-alsultan.vercel.app/#projects) · [View the source](./index.html)
+[**Open my portfolio**](https://salem-alsultan.vercel.app/) · [All four projects](https://salem-alsultan.vercel.app/#projects) · [Site source](./index.html)
 
-My Computer Engineering coursework, recreated as two interactive browser demos. You can step through each design and see where its outputs change.
+I study computer engineering at the American University of the Middle East in Kuwait. This portfolio brings together my browser apps, digital design projects and interactive WebGL work.
 
-[![Traffic light controller and two-digit counter](./demos.svg)](https://salem-alsultan.vercel.app/#projects)
+## Browser apps
 
-## What to try
+| App | What to try | Code |
+| --- | --- | --- |
+| [Faceprint](https://salemio.github.io/faceprint/) | Use the fictional sample photo, save a profile and rescan to see a suggested match. Face detection and matching run in the browser. | [Source](https://github.com/SalemIO/faceprint) |
+| [Gradebook](https://salemio.github.io/gpa-calculator/) | Change a grade in the example, or import a screenshot and review the detected courses before calculating your GPA. | [Source](https://github.com/SalemIO/gpa-calculator) |
+
+## Digital design
+
+[![Traffic light controller and two-digit counter](./demos.svg)](https://salem-alsultan.vercel.app/#traffic)
 
 | Demo | Action | Expected result |
 | --- | --- | --- |
-| Traffic light controller | Press **Step** three times from reset. | Road A turns amber, both roads pause on red, then road B turns green. |
-| Up/down counter | Step from 9 to 10 and once more. | The binary display goes from `1001` to `1010` and back to `1001`. |
+| [Traffic light controller](https://salem-alsultan.vercel.app/#traffic) | Press **Step** three times from reset. | Road A turns amber, both roads pause on red, then road B turns green. |
+| [Up/down counter](https://salem-alsultan.vercel.app/#counter) | Step from 9 to 10 and once more. | The binary display goes from `1001` to `1010` and back to `1001`. |
 
 Use **Run** for continuous playback or **Reset** to return to the initial state. Both demos are JavaScript models of my coursework. The original Verilog and microcontroller firmware are separate from this site.
 
@@ -23,7 +30,7 @@ The renderer gives each particle a position on all three surfaces and interpolat
 
 ## Run locally
 
-Open [index.html](./index.html) in a modern browser. It contains the page, styles, graphics and JavaScript, so it also works offline. There are no packages to install.
+Open [index.html](./index.html) in a modern browser. It contains the page, styles, graphics and JavaScript, so the site and circuit simulations work offline. Links to the two apps open their separate deployments. There are no packages to install.
 
 ## Check the public build
 
@@ -33,6 +40,6 @@ With Node.js 18 or later, run the following command from the repository root.
 node github-check.cjs
 ```
 
-The [checks](./github-check.cjs) verify page references, demo metadata, JavaScript syntax and particle output at desktop and mobile sizes. They also flag embedded editor controls or email addresses. Use the table above to check the demo behavior in a browser.
+The [checks](./github-check.cjs) verify page references, project links, demo metadata, JavaScript syntax and particle output at desktop and mobile sizes. They also flag embedded editor controls or email addresses. Use the table above to check the demo behavior in a browser.
 
 The live site is hosted on Vercel. This repository contains the public build as uploaded to Vercel.
