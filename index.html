@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07080e">
-<meta name="description" content="Salem Alsultan, computer engineering student in Kuwait. Explore Faceprint, Gradebook, and interactive digital logic demos.">
+<meta name="description" content="Salem Alsultan, computer engineering student in Kuwait. Explore Ayn IQ, Faceprint, Gradebook, and interactive digital logic demos.">
 <title>Salem Alsultan — Computer Engineering Student</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23263cff'/%3E%3Cpath fill='white' d='M51 11H23L9 32l6 8h17l-4 6H9l-5 8h29l14-21-5-7H23l4-6h18Z'/%3E%3C/svg%3E">
 <style>
@@ -317,6 +317,25 @@ dialog .circle:hover{background:#161728;color:white}
 html.entered header,html.entered .art,html.entered .headline>.eyebrow,html.entered .headline h1 span,html.entered .headline p,html.entered .headline .actions,html.entered .rail,html .wrap .section .watch.finished{animation:none!important}
 @media (prefers-reduced-motion:reduce){#reading{display:none}}
 
+#ayn-iq{grid-column:1/-1}
+@media(min-width:900px){
+  #ayn-iq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,64px);grid-template-rows:1fr auto auto 1fr;align-items:start}
+  #ayn-iq .cover{grid-row:1/5;align-self:center}
+  #ayn-iq .tagline{align-self:end;margin-top:0}
+  #ayn-iq .project-actions{margin-top:0}
+  #ayn-iq h3{margin-top:15px}
+}
+.ayn-lab{background:#091629;color:#ebf4ff;border:1px solid #263f5e;border-radius:18px;padding:clamp(15px,3vw,26px);font-size:1rem}
+.ayn-lab .ayn-options{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.ayn-lab button{font:inherit;color:#dce7ff;border:1px solid #455675;min-height:44px;padding:8px 16px;border-radius:26px;background:#162943;cursor:pointer}
+.ayn-lab button[aria-pressed=true]{color:#04172b;background:#80e9d9;border-color:#80e9d9}
+.ayn-lab button:focus-visible{outline:2px solid white;outline-offset:3px}
+.ayn-lab .ayn-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.99rem;font-variant-numeric:tabular-nums}
+.ayn-lab .ayn-bar{margin:8px 0 18px;height:9px;background:#243854;overflow:hidden;border-radius:9px}
+.ayn-lab .ayn-bar i{display:block;height:100%;border-radius:inherit;background:#80e9d9}
+.ayn-lab .ayn-bar+div+div i{background:#a9bcff}
+.ayn-lab .ayn-note{font-size:.93rem;color:#c3d0e8;line-height:1.6;margin-top:14px}
+.ayn-lab output{display:block}
 .project-card{scroll-margin-top:2rem}
 .project-card .tagline{font-size:clamp(.7rem,1.05vw,.825rem)}
 .project-card .project-actions{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding-top:18px;margin-top:auto}
@@ -440,6 +459,14 @@ html.entered header,html.entered .art,html.entered .headline>.eyebrow,html.enter
   "skills": "JavaScript, HTML, CSS, TensorFlow.js, Computer vision, OCR, Verilog, Quartus, ModelSim, Microcontrollers, Cisco Packet Tracer",
   "contact": "",
   "projects": [
+    {
+      "kind": "ayn-iq",
+      "title": "Ayn IQ V4",
+      "tools": "Computer vision, YOLOX, Browser inference",
+      "summary": "A camera prototype that tracks people and flags entry into a marked zone. I compared two detection modes to see how much recall I could gain by processing fewer frames per second.",
+      "detail": "The test counted labeled appearances across video frames. One person can appear many times. A separate doorway trial would need to count missed entries and false alerts per hour.",
+      "repo": "https://github.com/SalemIO/portfolio#ayn-iq-v4"
+    },
     {
       "kind": "faceprint",
       "title": "Faceprint",
@@ -617,8 +644,56 @@ function canvasPainter(canvas){
   };
 }
 
+function mountAyn(container) {
+  const rows = [
+    {name:'V4 Detail', precision:93.5, recall:72.7, fps:'6.4', note:'Detail found 1,126 of 1,548 labeled appearances. In a crowded night scene it picked up about half.'},
+    {name:'V4 Fast', precision:91.5, recall:58.1, fps:'23.7', note:'Fast processed about 3.7 times as many frames per second as Detail. Its recall was 14.6 percentage points lower.'},
+    {name:'V3', precision:82.8, recall:27.9, fps:null, note:'The earlier detector found 432 of 1,548 appearances. Detail found 694 more on the same frames.'}
+  ];
+  const lab=el('section','','ayn-lab');
+  lab.setAttribute('aria-label','Ayn IQ benchmark comparison');
+  const group=el('div','','ayn-options');
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label','Choose a detector');
+  const result=el('output','');
+  result.setAttribute('aria-live','polite');
+  result.setAttribute('aria-atomic','true');
+  const controls=rows.map((row,i)=>{
+    const button=el('button',row.name);
+    button.type='button';
+    button.onclick=()=>show(i);
+    group.append(button);
+    return button;
+  });
+  function show(i){
+    controls.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+    const row=rows[i];
+    result.replaceChildren();
+    const label=(k,v)=>{
+      const line=el('div','','ayn-row');
+      line.append(el('span',k),el('strong',v));
+      result.append(line);
+    };
+    for(const [key,val] of [['Recall',row.recall],['Precision',row.precision]]){
+      label(key,val.toFixed(1)+'%');
+      const track=el('div','','ayn-bar'),fill=el('i','');
+      track.setAttribute('aria-hidden','true');
+      fill.style.width=val+'%';
+      track.append(fill);
+      result.append(track);
+    }
+    if(row.fps)label('Mac demo speed',row.fps+' FPS');
+    result.append(el('div',row.note,'ayn-note'));
+  }
+  lab.append(group,result,el('div','Recorded prototype results on 599 frames from two held-out clips. The speed test used a separate demo on a Mac.','ayn-note'));
+  container.replaceChildren(lab);
+  show(0);
+  return ()=>lab.remove();
+}
+
 // Independent browser demonstrations of the two sequencing problems.
 function mountDemo(container, kind) {
+  if (kind === 'ayn-iq') return mountAyn(container);
   const traffic = kind === 'traffic';
   if (!traffic && kind !== 'counter') return () => {};
   const panel = document.createElement('section');
@@ -805,11 +880,11 @@ function render(){
       setLink(link,safeURL(url));link.target='_blank';link.rel='noopener noreferrer';
       return link;
     };
-    const primary=p.live?external('Open app ↗',p.live,'buttonText launch'):el('button','Try demo','buttonText launch');
+    const primary=p.live?external('Open app ↗',p.live,'buttonText launch'):el('button',p.kind==='ayn-iq'?'Compare results':'Try demo','buttonText launch');
     primary.setAttribute('aria-label',p.live?'Open '+p.title+' in a new tab':'Explore '+p.title);
     if(!p.live){primary.type='button';primary.onclick=()=>openProject(p)}
-    const code=external('Source code ↗',p.repo,'project-source');
-    code.setAttribute('aria-label',p.title+' source code on GitHub');
+    const code=external(p.kind==='ayn-iq'?'Project notes ↗':'Source code ↗',p.repo,'project-source');
+    code.setAttribute('aria-label',p.title+(p.kind==='ayn-iq'?' project notes on GitHub':' source code on GitHub'));
     actions.append(primary,code);card.append(actions);
     projects.append(card);
     const entry=el('div','');
@@ -825,9 +900,10 @@ const project=$('#project'),resume=$('#resume');
 function openProject(p){
   clearDemo();
   $('#project-title').textContent=p.title;
-  $('#project-label').textContent=p.kind==='other'?'Project details':'Coursework · Interactive recreation';
+  $('#project-label').textContent=p.kind==='ayn-iq'?'Computer vision · Research prototype':p.kind==='other'?'Project details':'Coursework · Interactive recreation';
   $('#project-body').textContent=p.summary;
   $('#description').textContent=p.detail;
+  $('#source').textContent=p.kind==='ayn-iq'?'Read project notes ↗':'View demo source ↗';
   setLink($('#source'),safeURL(p.repo));
   tags($('#project-tools'),p.tools);
   clearDemo=mountDemo($('#experiment'),p.kind);
@@ -861,6 +937,36 @@ function projectArt(kind,i) {
     css+=`@keyframes ${name}{${frames}}#${id} .${name}{animation:${name} ${duration}s ${easing} infinite paused}`;
     return `class="${name} moving"`;
   };
+  if(kind==='ayn-iq'){
+    const sky=gradient('sky',['#102755','#327393','#61bab4']);
+    const road=gradient('road',['#254664','#09192f']);
+    const glass=gradient('window',['#ffe3a1','#c7805d']);
+    const light=gradient('light',['#ffdb8550','#ffe7aa00']);
+    const frame=animate('scan','0%,8%{transform:translateY(0)}85%,100%{transform:translateY(142px)}',4.6,'ease-in-out');
+    art+=box(0,0,680,400,0,sky)+circle(125,86,25,'#ecfaff')+circle(116,77,25,'#22466c');
+    for(let j=0;j<33;j++)art+=circle(14+(j*53)%648,13+(j*37)%111,j%4===0?1.4:.7,'#c3ecff','opacity=".68"');
+    art+=path('M0 191H39V152H91V114H116V181H157V123H223V172H650V130H680V312H0Z','#16385a');
+    art+=box(0,275,680,125,0,road)+path('M0 275H680M0 302H680M0 361H680M242 275L84 400M352 275L300 400M502 275L622 400','#426180',1);
+    art+=path('M0 216H240V283H0Z','#173350')+box(0,213,236,6,1,'#4e7898');
+    art+=path('M239 110L423 68H680V288H239Z','#284865')+path('M211 121L421 68V289H211Z','#476c87')+path('M204 111L420 55H680V73H420L204 128Z','#94b4ca')+path('M204 128L420 73H680V81H420L204 136Z','#142c47');
+    art+=box(412,124,268,165,0,'#0a1c32')+box(395,108,285,18,0,'#6592aa');
+    art+=box(432,147,92,139,1,'#1d3852')+box(442,157,72,129,1,'#11263b')+box(499,207,3,37,1,'#a5c4d2');
+    art+=box(550,159,98,79,1,glass);
+    for(let j=0;j<7;j++)art+=box(554+j*15,159,4,79,0,'#32435a');
+    art+=box(550,192,98,5,0,'#32435a')+box(598,112,39,4,2,'#f5f5ee');
+    for(const x of [445,618])art+=path('M'+x+' 127l-38 160h76Z',light)+box(x-6,126,12,3,1,'#ffd49e');
+    for(let j=0;j<13;j++)art+=path('M'+(232+12*j)+' '+(157-j*3)+'V286','#304f6b',4);
+    art+=path('M110 281Q96 193 147 134','#102338',11);
+    for(const [a,b,c,d] of [[104,77,78,119],[78,98,42,154],[92,134,79,179],[152,72,200,87],[218,86,226,150],[192,127,191,180],[137,105,136,67]])art+=path('M145 136Q'+a+' '+b+' '+c+' '+d+'Q'+a+' '+(b+19)+' 145 136','#102338');
+    art+=path('M419 285H652L680 353H352Z','#57e5cb',0,'fill-opacity=".14"')+path('M419 285H652L680 353H352Z','#74eed9',2,'stroke-dasharray="8 7"');
+    art+=path('M452 275L477 269L504 275L480 282Z','#ffdfa4')+path('M452 275L480 282V303L452 296Z','#ecb57d')+path('M480 282L504 275V295L480 303Z','#bb8053');
+    art+=path('M321 307L213 326L262 329L356 311Z','#091a30',0,'fill-opacity=".48"')+circle(330,181,14,'#09162b')+path('M320 195Q336 191 345 205L357 242L350 246L336 220L339 252L361 302L350 307L321 261L311 308H299L304 256L308 220L292 247L285 241L303 204Z','#09162b')+path('M343 183Q346 173 334 168M340 200L345 205L357 242','#84c7da',2);
+    art+=box(270,159,104,157,4,'#5aeedf','fill-opacity=".05" stroke="#73ffe3" stroke-width="2"')+box(269,134,106,24,4,'#73ffe3')+box(274,163,96,2,1,'#93f9ff',frame);
+    art+='<g font-family="ui-monospace,monospace" font-weight="600" font-size="14"><text x="280" y="151" fill="#06283d">PERSON 01</text><text x="53" y="43" fill="#e9f9ff">AYN IQ  /  V4</text><text x="463" y="341" fill="#9bffe3">ENTRY ZONE</text></g>';
+    art+=circle(36,37,5,'#74efdb')+path('M18 68V18H68M612 18H662V68M662 332V382H612M18 332V382H68','#edf7ff',2,'opacity=".55"');
+    css+='@media(prefers-reduced-motion:no-preference){html:not(.motion-off) .project-card.is-visible #'+id+' .moving{animation-play-state:running}}';
+    return '<svg id="'+id+'" viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'+defs+'<style>'+css+'</style></defs>'+art+'</svg>';
+  }
   if(kind==='faceprint'||kind==='gradebook'){
     const face=kind==='faceprint';
     const bg=gradient('bg',face?['#311661','#180e36','#0d091c']:['#106253','#0b473e','#062e2a'],'cx=".5" cy=".5" r=".7"');
