@@ -1,8 +1,26 @@
 # Salem Alsultan · Engineering portfolio
 
-[**Open my portfolio**](https://salem-alsultan.vercel.app/) · [All four projects](https://salem-alsultan.vercel.app/#projects) · [Site source](./index.html)
+[**Open my portfolio**](https://salem-alsultan.vercel.app/) · [All five projects](https://salem-alsultan.vercel.app/#projects) · [Site source](./index.html)
 
 I study computer engineering at the American University of the Middle East in Kuwait. This portfolio brings together my browser apps, digital design projects and interactive WebGL work.
+
+## Ayn IQ V4
+
+[**Compare detection modes**](https://salem-alsultan.vercel.app/#ayn-iq) · [Viewer source](./index.html)
+
+Ayn IQ tracks people in video and checks whether a track crosses into a marked zone. A delivery at the door and an entry into a private passage are separate events. The browser prototype also checks for an object left behind, a possible delivery that needs human review.
+
+**What did higher resolution buy?** I compared the earlier detector with two YOLOX configurations on 599 frames from two held-out clips. The same person can appear in many frames. Recall measures how many labeled appearances the detector found. Precision measures how many of its detections matched a label.
+
+| Detector | Recall | Precision | Speed on a separate Mac demo |
+| --- | ---: | ---: | ---: |
+| V3 | 27.9% | 82.8% | — |
+| V4 Fast | 58.1% | 91.5% | 23.7 FPS |
+| V4 Detail | 72.7% | 93.5% | 6.4 FPS |
+
+Detail found 1,126 of 1,548 labeled appearances, leaving 422 missed. Against the unmodified YOLOX-M baseline, training added 35 correct detections and nine false detections. In the crowded night scene, recall was about 49%.
+
+A doorway trial would need to measure missed entries, duplicate alerts, time to alert and false alarms per hour. The portfolio viewer presents recorded research results and never requests camera access. The detector, trained weights and footage are separate from this portfolio.
 
 ## Browser apps
 
