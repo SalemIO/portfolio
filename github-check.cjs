@@ -16,13 +16,16 @@ assert.ok(profile.contact === '', 'Remove contact details from the public build'
 const editor = /data-private|id=["'](?:editor|edit-code|open-edit)["']|localStorage/i;
 assert.ok(!editor.test(html), 'Private editor found in the public build');
 assert.ok(!/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(html), 'Unexpected email address');
-assert.deepEqual(profile.projects.map(p => p.kind), ['faceprint', 'gradebook', 'traffic', 'counter']);
+assert.deepEqual(profile.projects.map(p => p.kind), ['ayn-iq', 'faceprint', 'gradebook', 'traffic', 'counter']);
+const ayn = profile.projects.find(p => p.kind === 'ayn-iq');
+assert.equal(ayn.repo, 'https://github.com/SalemIO/portfolio#ayn-iq-v4');
+assert.ok(!ayn.live && html.includes('return mountAyn(container)'), 'Expected the embedded benchmark viewer');
 for (const [kind, slug] of [['faceprint', 'faceprint'], ['gradebook', 'gpa-calculator']]) {
   const project = profile.projects.find(p => p.kind === kind);
   assert.equal(project.live, 'https://salemio.github.io/' + slug + '/');
   assert.equal(project.repo, 'https://github.com/SalemIO/' + slug);
 }
-for (const kind of ['faceprint', 'gradebook', 'traffic', 'counter']) {
+for (const kind of ['ayn-iq', 'faceprint', 'gradebook', 'traffic', 'counter']) {
   const project = profile.projects.find(item => item.kind === kind);
   assert.ok(project, 'Missing demo: ' + kind);
   for (const key of ['title', 'tools', 'summary']) {
