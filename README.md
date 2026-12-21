@@ -1,16 +1,16 @@
 # Salem Alsultan · Engineering portfolio
 
-[**Open my portfolio**](https://salem-alsultan.vercel.app/) · [All five projects](https://salem-alsultan.vercel.app/#projects) · [Site source](./index.html)
+[**Open my portfolio**](https://salem-alsultan.vercel.app/) · [All six projects](https://salem-alsultan.vercel.app/#projects) · [Site source](./index.html)
 
 I study computer engineering at the American University of the Middle East in Kuwait. This portfolio brings together my browser apps, digital design projects and interactive WebGL work.
 
 ## Ayn IQ V4
 
-[**Compare detection modes**](https://salem-alsultan.vercel.app/#ayn-iq) · [Viewer source](./index.html)
+[**Open the demo**](https://salemio.github.io/ayn-iq/app/) · [Compare detection modes](https://salemio.github.io/ayn-iq/report/) · [App and model source](https://github.com/SalemIO/ayn-iq)
 
 Ayn IQ tracks people in video and checks whether a track crosses into a marked zone. A delivery at the door and an entry into a private passage are separate events. The browser prototype also checks for an object left behind, a possible delivery that needs human review.
 
-**What did higher resolution buy?** I compared the earlier detector with two YOLOX configurations on 599 frames from two held-out clips. The same person can appear in many frames. Recall measures how many labeled appearances the detector found. Precision measures how many of its detections matched a label.
+**How did the two modes compare?** The study compared an earlier detector with two YOLOX configurations on 150 frames from two held-out MOT17 clips. The same person can appear in many frames. Recall measures how many labeled appearances the detector found. Precision measures how many of its detections matched a label.
 
 | Detector | Recall | Precision | Speed on a separate Mac demo |
 | --- | ---: | ---: | ---: |
@@ -20,12 +20,13 @@ Ayn IQ tracks people in video and checks whether a track crosses into a marked z
 
 Detail found 1,126 of 1,548 labeled appearances, leaving 422 missed. Against the unmodified YOLOX-M baseline, training added 35 correct detections and nine false detections. In the crowded night scene, recall was about 49%.
 
-A doorway trial would need to measure missed entries, duplicate alerts, time to alert and false alarms per hour. The portfolio viewer presents recorded research results and never requests camera access. The detector, trained weights and footage are separate from this portfolio.
+A doorway trial would need to measure missed entries, duplicate alerts, time to alert and false alarms per hour. The portfolio viewer presents recorded research results and never requests camera access. The [research release](https://github.com/SalemIO/ayn-iq) includes the detector, trained weights, generated demo clips and original noncommercial research notices.
 
 ## Browser apps
 
 | App | What to try | Code |
 | --- | --- | --- |
+| [Cove Health](https://covehealth.netlify.app/) | Sign in to view a digital member card, compare plan coverage and follow a sample claim. Use fictional claim details. | [Source](https://github.com/SalemIO/cove-health) |
 | [Faceprint](https://salemio.github.io/faceprint/) | Use the fictional sample photo, save a profile and rescan to see a suggested match. Face detection and matching run in the browser. | [Source](https://github.com/SalemIO/faceprint) |
 | [Gradebook](https://salemio.github.io/gpa-calculator/) | Change a grade in the example, or import a screenshot and review the detected courses before calculating your GPA. | [Source](https://github.com/SalemIO/gpa-calculator) |
 
@@ -48,7 +49,7 @@ The renderer gives each particle a position on all three surfaces and interpolat
 
 ## Run locally
 
-Open [index.html](./index.html) in a modern browser. It contains the page, styles, graphics and JavaScript, so the site and circuit simulations work offline. Links to the two apps open their separate deployments. There are no packages to install.
+Open [index.html](./index.html) in a modern browser. It contains the page, styles, graphics and JavaScript, so the site and circuit simulations work offline. Links to the four apps open their separate deployments. There are no packages to install.
 
 ## Check the public build
 

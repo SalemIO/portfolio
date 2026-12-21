@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07080e">
-<meta name="description" content="Salem Alsultan, computer engineering student in Kuwait. Explore Ayn IQ, Faceprint, Gradebook, and interactive digital logic demos.">
+<meta name="description" content="Salem Alsultan, computer engineering student in Kuwait. Explore Ayn IQ V4, Cove Health, Faceprint, Gradebook and two interactive digital logic demos.">
 <title>Salem Alsultan — Computer Engineering Student</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23263cff'/%3E%3Cpath fill='white' d='M51 11H23L9 32l6 8h17l-4 6H9l-5 8h29l14-21-5-7H23l4-6h18Z'/%3E%3C/svg%3E">
 <style>
@@ -317,14 +317,6 @@ dialog .circle:hover{background:#161728;color:white}
 html.entered header,html.entered .art,html.entered .headline>.eyebrow,html.entered .headline h1 span,html.entered .headline p,html.entered .headline .actions,html.entered .rail,html .wrap .section .watch.finished{animation:none!important}
 @media (prefers-reduced-motion:reduce){#reading{display:none}}
 
-#ayn-iq{grid-column:1/-1}
-@media(min-width:900px){
-  #ayn-iq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,64px);grid-template-rows:1fr auto auto 1fr;align-items:start}
-  #ayn-iq .cover{grid-row:1/5;align-self:center}
-  #ayn-iq .tagline{align-self:end;margin-top:0}
-  #ayn-iq .project-actions{margin-top:0}
-  #ayn-iq h3{margin-top:15px}
-}
 .ayn-lab{background:#091629;color:#ebf4ff;border:1px solid #263f5e;border-radius:18px;padding:clamp(15px,3vw,26px);font-size:1rem}
 .ayn-lab .ayn-options{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
 .ayn-lab button{font:inherit;color:#dce7ff;border:1px solid #455675;min-height:44px;padding:8px 16px;border-radius:26px;background:#162943;cursor:pointer}
@@ -337,12 +329,17 @@ html.entered header,html.entered .art,html.entered .headline>.eyebrow,html.enter
 .ayn-lab .ayn-note{font-size:.93rem;color:#c3d0e8;line-height:1.6;margin-top:14px}
 .ayn-lab output{display:block}
 .project-card{scroll-margin-top:2rem}
-.project-card .tagline{font-size:clamp(.7rem,1.05vw,.825rem)}
-.project-card .project-actions{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding-top:18px;margin-top:auto}
+.project-card .tagline{font-size:clamp(.8125rem,1.05vw,.875rem)}
+.project-card .project-actions{display:flex;align-items:center;gap:.25rem clamp(1rem,2vw,1.5rem);flex-wrap:wrap;padding-top:18px;margin-top:auto}
 .project-card .launch{margin-top:0;position:static}
 .launch:before{content:'';position:absolute;inset:0;z-index:1;border-radius:18px;cursor:pointer}
 .project-source{position:relative;z-index:2;font-size:.94rem;color:var(--muted);padding:.6rem 0}
 .project-source:hover,.cv-link:hover{color:var(--blue)}
+.project-source:focus-visible{outline-offset:3px}
+.project-actions .launch{flex-direction:column;justify-content:center}
+.project-actions .launch:after{width:100%}
+.project-actions .project-source,.project-actions .launch{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:400px){#ayn-iq .project-actions{column-gap:1rem}#ayn-iq .project-actions>*{font-size:.875rem}}
 .project-card:has(.project-source:hover) .buttonText{color:#dee1ff}
 .project-card:has(.launch:focus-visible) .cover{outline:2px solid var(--blue);outline-offset:5px}
 .project-card .cover svg{height:auto}
@@ -353,7 +350,9 @@ html.entered header,html.entered .art,html.entered .headline>.eyebrow,html.enter
  #cv p,#cv strong{font-size:10.5pt;line-height:1.32}
  #cv h3{font-size:12pt;margin:.85rem 0 .4rem;padding-top:.6rem}
  #cv h2{font-size:25pt;margin-bottom:.4rem}
- #cvprojects div+div,#cv p[data-field=focus]{margin-top:9px}
+ #cvprojects div+div,#cv p[data-field=focus]{margin-top:7px}
+ #cvprojects{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+ #cvprojects div+div{margin-top:0}
  #cv .cv-contact a{font-size:10pt}
 }
 </style>
@@ -401,7 +400,7 @@ html.entered header,html.entered .art,html.entered .headline>.eyebrow,html.enter
     </footer>
   </div>
   <section id="projects" class="section">
-    <div class="eyebrow"><i></i>Apps &amp; digital design</div>
+    <div class="eyebrow"><i></i>Computer vision, web apps &amp; digital design</div>
     <h2>Selected projects<span>.</span></h2>
     <div id="project-list"></div>
   </section>
@@ -462,10 +461,20 @@ html.entered header,html.entered .art,html.entered .headline>.eyebrow,html.enter
     {
       "kind": "ayn-iq",
       "title": "Ayn IQ V4",
-      "tools": "Computer vision, YOLOX, Browser inference",
-      "summary": "A camera prototype that tracks people and flags entry into a marked zone. I compared two detection modes to see how much recall I could gain by processing fewer frames per second.",
-      "detail": "The test counted labeled appearances across video frames. One person can appear many times. A separate doorway trial would need to count missed entries and false alerts per hour.",
-      "repo": "https://github.com/SalemIO/portfolio#ayn-iq-v4"
+      "tools": "Computer vision, YOLOX, ONNX Runtime",
+      "summary": "A browser app that tracks people and flags crossings into a marked zone. Try the same delivery scene in daylight and low light, then compare the detectors.",
+      "detail": "The test counts each appearance of a person in a frame. Measuring missed visits or false alerts per hour would require a separate doorway trial.",
+      "repo": "https://github.com/SalemIO/ayn-iq",
+      "live": "https://salemio.github.io/ayn-iq/app/",
+      "report": "https://salemio.github.io/ayn-iq/report/"
+    },
+    {
+      "kind": "cove",
+      "title": "Cove Health",
+      "tools": "JavaScript, Netlify, Cloudflare D1",
+      "summary": "A mobile insurance demo with a digital member card. Compare coverage, save providers and track sample claims across devices with a demo account.",
+      "live": "https://covehealth.netlify.app/",
+      "repo": "https://github.com/SalemIO/cove-health"
     },
     {
       "kind": "faceprint",
@@ -685,7 +694,7 @@ function mountAyn(container) {
     if(row.fps)label('Mac demo speed',row.fps+' FPS');
     result.append(el('div',row.note,'ayn-note'));
   }
-  lab.append(group,result,el('div','Recorded prototype results on 599 frames from two held-out clips. The speed test used a separate demo on a Mac.','ayn-note'));
+  lab.append(group,result,el('div','Recall and precision cover 150 frames from two held-out MOT17 clips. Speed was measured separately on a Mac using a generated clip.','ayn-note'));
   container.replaceChildren(lab);
   show(0);
   return ()=>lab.remove();
@@ -880,12 +889,20 @@ function render(){
       setLink(link,safeURL(url));link.target='_blank';link.rel='noopener noreferrer';
       return link;
     };
-    const primary=p.live?external('Open app ↗',p.live,'buttonText launch'):el('button',p.kind==='ayn-iq'?'Compare results':'Try demo','buttonText launch');
-    primary.setAttribute('aria-label',p.live?'Open '+p.title+' in a new tab':'Explore '+p.title);
+    const primary=p.live?external('Open app',p.live,'buttonText launch'):el('button','Try demo','buttonText launch');
+    primary.setAttribute('aria-label',p.live?'Open app for '+p.title+' in a new tab':'Try demo for '+p.title);
     if(!p.live){primary.type='button';primary.onclick=()=>openProject(p)}
-    const code=external(p.kind==='ayn-iq'?'Project notes ↗':'Source code ↗',p.repo,'project-source');
-    code.setAttribute('aria-label',p.title+(p.kind==='ayn-iq'?' project notes on GitHub':' source code on GitHub'));
-    actions.append(primary,code);card.append(actions);
+    actions.append(primary);
+    if(p.report){
+      const compare=el('button','Compare results','project-source');
+      compare.type='button';
+      compare.setAttribute('aria-haspopup','dialog');
+      compare.onclick=()=>openProject(p);
+      actions.append(compare);
+    }
+    const code=external('Source code',p.repo,'project-source');
+    code.setAttribute('aria-label','Source code for '+p.title+' on GitHub');
+    actions.append(code);card.append(actions);
     projects.append(card);
     const entry=el('div','');
     const cvLink=external(p.title,p.live||p.repo,'cv-link');
@@ -903,8 +920,8 @@ function openProject(p){
   $('#project-label').textContent=p.kind==='ayn-iq'?'Computer vision · Research prototype':p.kind==='other'?'Project details':'Coursework · Interactive recreation';
   $('#project-body').textContent=p.summary;
   $('#description').textContent=p.detail;
-  $('#source').textContent=p.kind==='ayn-iq'?'Read project notes ↗':'View demo source ↗';
-  setLink($('#source'),safeURL(p.repo));
+  $('#source').textContent=p.report?'Open full benchmark report':'View demo source';
+  setLink($('#source'),safeURL(p.report||p.repo));
   tags($('#project-tools'),p.tools);
   clearDemo=mountDemo($('#experiment'),p.kind);
   project.showModal();project.scrollTop=0;
@@ -937,6 +954,36 @@ function projectArt(kind,i) {
     css+=`@keyframes ${name}{${frames}}#${id} .${name}{animation:${name} ${duration}s ${easing} infinite paused}`;
     return `class="${name} moving"`;
   };
+  if(kind==='cove'){
+    const bg=gradient('sky',['#d7f8fc','#c5d6ff','#aa9af6'],'x1="0" y1="0" x2="1" y2="1"');
+    const sky=gradient('day',['#268ffc','#81e2ff','#eff8ff']);
+    const ocean=gradient('ocean',['#068cdc','#03d4cd']);
+    const shade=gradient('shade',['#153cbf','#1253ed.96','#165de100'],'x2="1" y2="0"');
+    const pool=gradient('pool',['#67f4dc','#06b6b5']);
+    const sway=animate('sail','0%,100%{transform:translate(0,0)}50%{transform:translate(-9px,2px)}',7,'ease-in-out');
+    const lift=animate('lift','0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}',5,'ease-in-out');
+    defs+='<clipPath id="'+id+'bounds">'+box(0,0,424,250,26,'white')+'</clipPath>';
+    defs+='<filter id="'+id+'shadow" x="-40%" y="-50%" width="180%" height="220%"><feDropShadow dx="0" dy="14" stdDeviation="15" flood-color="#2a3998" flood-opacity=".24"/></filter>';
+    art+=box(0,0,680,400,0,bg);
+    for(let j=0;j<19;j++)art+=path('M-50 '+(116+j*10)+'Q75 '+(23+j*18)+' 288 '+(186+j*9)+'T744 '+(72+j*10),'#ffffff',1.4,'opacity=".38"');
+    art+='<g font-family="Helvetica Neue,Helvetica,Arial,sans-serif"><g transform="translate(110 68) rotate(-6 212 125)">';
+    art+=box(0,0,424,250,26,'#e8edff','filter="'+ref('shadow')+'"');
+    art+='<g clip-path="'+ref('bounds')+'">'+box(0,0,424,112,0,sky)+circle(352,43,19,'#fff5b4');
+    art+=path('M245 47q6-5 12 1q5-6 12-3M273 33q4-3 8 1q3-5 8-3','#ffffff',1.8);
+    art+=path('M118 83L200 55L261 83L302 67L362 87L425 57V115H118Z','#76b9f8')+path('M120 103L227 77L286 97L370 73L425 97V115H120Z','#367fea')+path('M302 108L356 93L396 80L424 62V112H302Z','#1154a3');
+    art+=box(0,108,424,50,0,ocean)+path('M236 117H262M365 117H403M348 139H389M290 151H331M260 130H296','#a7f9ff',1.6);
+    art+='<g '+sway+'>'+path('M323 72V122H303Z M326 83L341 122H326Z','#ffffff')+path('M299 125H345L337 131H306Z','#083c95')+path('M306 134H336M310 139H326M318 144H330','#ffffff',2,'opacity=".8"')+'</g>';
+    art+=box(0,0,285,158,0,shade);
+    art+='<g transform="translate(25 22)" fill="white"><path d="M44.2 15.4A22 22 0 0 0 2.3 27.6c6.3-.4 10.6-3.7 15.3-8.4 8.3-8.3 16.6-9.1 26.6-3.8ZM15.7 44.4c5.1-1.5 9.2-5 13.3-8.5 5.6-5 9.6-6 14.7-2A22 22 0 0 1 15.7 44.4Z"/><path fill="#74f9de" d="M4 33.1c7.6.3 13-4.9 17.9-9.5 7.2-6.8 14.7-8.5 23.9-2.6.3 2.8.2 5.2-.3 7.5-5.2-3.2-11.9-3.8-19.1 2.3-4 3.5-8.8 8-16.3 10a22 22 0 0 1-6.1-7.7Z"/><text x="56" y="38" font-weight="700" font-size="42" letter-spacing="-1.9">Cove</text></g>';
+    art+='<text x="30" y="130" fill="white" font-weight="600" font-size="27" letter-spacing="-.7">Cove Gold PPO</text><text x="30" y="192" fill="#465486" font-size="15" font-weight="600" letter-spacing="2">MEMBER ID</text>';
+    for(let j=0;j<12;j++)art+=circle(35+15*j+13*Math.floor(j/4),217,4.2,'#1e3264');
+    art+='</g></g>';
+    art+='<g '+lift+'>'+box(384,216,216,124,22,'#ffffff','filter="'+ref('shadow')+'"')+'<text x="408" y="252" fill="#162655" font-size="21" font-weight="600" letter-spacing="-.5">Plan spending</text>';
+    for(const [y,w,c] of [[272,109,'#3869ff'],[298,66,'#00b4aa']])art+=box(408,y,168,11,5.5,'#e8edfa')+box(408,y,w,11,5.5,c);
+    art+='</g><g transform="translate(88 226) rotate(-10)">'+box(-39,-39,78,78,23,'white','filter="'+ref('shadow')+'"')+box(-33,-33,66,66,18,pool)+path('M-15 0H15M0-15V15','white',13,'stroke-linecap="round"')+'</g></g>';
+    css+='@media(prefers-reduced-motion:no-preference){html:not(.motion-off) .project-card.is-visible #'+id+' .moving{animation-play-state:running}}';
+    return '<svg id="'+id+'" viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'+defs+'<style>'+css+'</style></defs>'+art+'</svg>';
+  }
   if(kind==='ayn-iq'){
     const sky=gradient('sky',['#102755','#327393','#61bab4']);
     const road=gradient('road',['#254664','#09192f']);

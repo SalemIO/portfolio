@@ -16,16 +16,23 @@ assert.ok(profile.contact === '', 'Remove contact details from the public build'
 const editor = /data-private|id=["'](?:editor|edit-code|open-edit)["']|localStorage/i;
 assert.ok(!editor.test(html), 'Private editor found in the public build');
 assert.ok(!/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(html), 'Unexpected email address');
-assert.deepEqual(profile.projects.map(p => p.kind), ['ayn-iq', 'faceprint', 'gradebook', 'traffic', 'counter']);
-const ayn = profile.projects.find(p => p.kind === 'ayn-iq');
-assert.equal(ayn.repo, 'https://github.com/SalemIO/portfolio#ayn-iq-v4');
-assert.ok(!ayn.live && html.includes('return mountAyn(container)'), 'Expected the embedded benchmark viewer');
-for (const [kind, slug] of [['faceprint', 'faceprint'], ['gradebook', 'gpa-calculator']]) {
+assert.deepEqual(profile.projects.map(p => p.kind), ['ayn-iq', 'cove', 'faceprint', 'gradebook', 'traffic', 'counter']);
+const apps = {
+  'ayn-iq': ['ayn-iq', 'https://salemio.github.io/ayn-iq/app/'],
+  cove: ['cove-health', 'https://covehealth.netlify.app/'],
+  faceprint: ['faceprint', 'https://salemio.github.io/faceprint/'],
+  gradebook: ['gpa-calculator', 'https://salemio.github.io/gpa-calculator/'],
+};
+for (const [kind, [slug, live]] of Object.entries(apps)) {
   const project = profile.projects.find(p => p.kind === kind);
-  assert.equal(project.live, 'https://salemio.github.io/' + slug + '/');
+  assert.equal(project.live, live);
   assert.equal(project.repo, 'https://github.com/SalemIO/' + slug);
 }
-for (const kind of ['ayn-iq', 'faceprint', 'gradebook', 'traffic', 'counter']) {
+const ayn = profile.projects.find(p => p.kind === 'ayn-iq');
+assert.equal(ayn.report, 'https://salemio.github.io/ayn-iq/report/');
+assert.ok(html.includes('return mountAyn(container)') && html.includes('compare.onclick=()=>openProject(p)'));
+assert.ok(html.includes('150 frames from two held-out MOT17 clips') && !html.includes('599 frames'));
+for (const kind of ['ayn-iq', 'cove', 'faceprint', 'gradebook', 'traffic', 'counter']) {
   const project = profile.projects.find(item => item.kind === kind);
   assert.ok(project, 'Missing demo: ' + kind);
   for (const key of ['title', 'tools', 'summary']) {
